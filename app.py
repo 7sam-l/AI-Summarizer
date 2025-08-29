@@ -17,7 +17,7 @@ text = st.text_area("Enter text to summarize:")
 if st.button("Summarize") and api_key:
     with st.spinner("Summarizing..."):
         response = client.chat.completions.create(
-            model="gpt-4o-mini",  # cheaper model
+            model="gpt-4o-mini", 
             messages=[{"role": "user", "content": f"Summarize this:\n\n{text}"}],
         )
         summary = response.choices[0].message.content
